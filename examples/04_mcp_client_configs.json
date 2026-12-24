@@ -1,0 +1,62 @@
+{
+  "Claude Code": {
+    "mcpServers": {
+      "dream-mem": {
+        "command": "dream-mem",
+        "args": [
+          "mcp",
+          "--workspace",
+          ".dream-mem",
+          "--scope",
+          "main"
+        ]
+      }
+    }
+  },
+  "OpenCode": {
+    "$schema": "https://opencode.ai/config.json",
+    "mcp": {
+      "servers": {
+        "dream-mem": {
+          "type": "local",
+          "command": [
+            "dream-mem",
+            "mcp",
+            "--workspace",
+            ".dream-mem",
+            "--scope",
+            "main"
+          ]
+        }
+      }
+    }
+  },
+  "Cursor": {
+    "mcpServers": {
+      "dream-mem": {
+        "command": "dream-mem",
+        "args": [
+          "mcp",
+          "--workspace",
+          ".dream-mem",
+          "--scope",
+          "main"
+        ]
+      }
+    }
+  },
+  "Gemini CLI": {
+    "mcpServers": {
+      "dream-mem": {
+        "command": "dream-mem",
+        "args": [
+          "mcp",
+          "--workspace",
+          ".dream-mem",
+          "--scope",
+          "main"
+        ]
+      }
+    }
+  }
+}

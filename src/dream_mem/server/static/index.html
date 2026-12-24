@@ -1,0 +1,1670 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Dream Observatory · dream-mem</title>
+    <!-- optional-cdn -->
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #0c0d13;
+        --panel: #13141e;
+        --line: #282a39;
+        --sub: #a0a4bd;
+        --ink: #f3f3ff;
+        --a: #baa2ff;
+        --g: #6be1be;
+        --r: #ff909e;
+        --b: #86bcff;
+        --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          14px/1.55 Inter,
+          ui-sans-serif,
+          system-ui,
+          sans-serif;
+      }
+      button,
+      select,
+      input,
+      textarea {
+        font: inherit;
+        color: inherit;
+        border: 1px solid #34364a;
+        border-radius: 8px;
+        background: #191a27;
+        padding: 9px 13px;
+        min-width: 0;
+      }
+      button,
+      select,
+      input[type="range"],
+      label {
+        cursor: pointer;
+      }
+      button:hover,
+      select:hover {
+        background: #25253a;
+        border-color: #625484;
+      }
+      :focus-visible {
+        outline: 2px solid var(--a);
+        outline-offset: 2px;
+      }
+      button:disabled {
+        opacity: 0.55;
+        cursor: wait;
+      }
+      button {
+        font-weight: 550;
+        transition: 0.2s;
+      }
+      h1,
+      h2,
+      h3,
+      p,
+      pre {
+        margin: 0;
+      }
+      h1 {
+        font-weight: 600;
+        letter-spacing: -1.3px;
+        font-size: clamp(26px, 3vw, 38px);
+        line-height: 1.15;
+      }
+      h2 {
+        font-size: 17px;
+        font-weight: 600;
+        letter-spacing: -0.4px;
+      }
+      h3 {
+        font-size: 14px;
+        font-weight: 600;
+      }
+      p {
+        color: var(--sub);
+      }
+      small,
+      .small {
+        font: 12px/1.55 var(--mono);
+        color: var(--sub);
+      }
+      a {
+        color: var(--a);
+      }
+      svg {
+        vertical-align: middle;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      .frame {
+        max-width: 1520px;
+        margin: auto;
+        padding: 0 clamp(16px, 4vw, 68px) 60px;
+      }
+      .row,
+      .spread,
+      .brand,
+      nav,
+      button,
+      .badge,
+      .controls {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .spread {
+        justify-content: space-between;
+      }
+      header {
+        padding: 20px 0 18px;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+      .brand {
+        font-size: 20px;
+        font-weight: 650;
+        letter-spacing: -0.8px;
+      }
+      .brand span {
+        font-weight: 400;
+        font-size: 15px;
+        color: var(--sub);
+        letter-spacing: -0.25px;
+        border-left: 1px solid #49465b;
+        padding-left: 14px;
+        margin-left: 5px;
+      }
+      .path {
+        max-width: 27vw;
+        display: block;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        direction: ltr;
+      }
+      .dot {
+        display: inline-block;
+        width: 7px;
+        height: 7px;
+        border-radius: 100%;
+        background: var(--g);
+        box-shadow: 0 0 10px #53cbaa70;
+      }
+      #scope {
+        font-size: 13px;
+        padding: 8px 12px;
+      }
+      nav {
+        border-bottom: 1px solid var(--line);
+        gap: 26px;
+        overflow: auto;
+      }
+      nav button {
+        color: var(--sub);
+        background: none !important;
+        border: 0;
+        border-radius: 0;
+        padding: 14px 2px;
+        white-space: nowrap;
+        font-size: 14px;
+        font-weight: 500;
+        position: relative;
+      }
+      nav button[aria-selected="true"] {
+        color: #d4c1ff;
+      }
+      nav button[aria-selected="true"]:after {
+        content: "";
+        position: absolute;
+        background: var(--a);
+        height: 2px;
+        inset: auto 0 0;
+      }
+      nav button:hover {
+        color: white;
+      }
+      nav svg,
+      button svg {
+        width: 18px;
+        height: 18px;
+        flex-shrink: 0;
+      }
+      #stats {
+        display: flex;
+        align-items: center;
+        gap: 25px;
+        padding: 18px 0;
+        flex-wrap: wrap;
+      }
+      #stats div {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 13px;
+        color: var(--sub);
+      }
+      #stats div + div {
+        border-left: 1px solid #313242;
+        padding-left: 24px;
+      }
+      #stats strong {
+        font: 13px var(--mono);
+        color: var(--ink);
+      }
+      meter {
+        appearance: none;
+        width: 65px;
+        height: 6px;
+        border: none;
+        border-radius: 6px;
+        background: #343548;
+      }
+      meter::-webkit-meter-bar {
+        background: #343548;
+        border: 0;
+      }
+      meter::-webkit-meter-optimum-value {
+        background: var(--a);
+      }
+      #stats .engine {
+        margin-left: auto;
+        border: 0;
+        padding: 0;
+        font: 12px var(--mono);
+      }
+      .hero {
+        position: relative;
+        overflow: hidden;
+        border: 1px solid #39334f;
+        background:
+          radial-gradient(ellipse at 62% 112%, #48317c80, transparent 55%),
+          linear-gradient(104deg, #1b192c, #181729 55%, #171528);
+        border-radius: 18px;
+        padding: 32px 34px;
+        min-height: 194px;
+      }
+      #sky {
+        width: 100%;
+        height: 100%;
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+      }
+      .hero > div {
+        position: relative;
+      }
+      .eyebrow {
+        font: 11px var(--mono);
+        text-transform: uppercase;
+        letter-spacing: 1.8px;
+        color: #b9a4f3;
+        margin-bottom: 12px;
+      }
+      .hero p {
+        margin-top: 12px;
+        color: #c6bfdc;
+      }
+      .cta {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+      }
+      .primary {
+        background: #c4abff;
+        color: #191032;
+        border: 1px solid #dfcdff;
+        box-shadow:
+          0 0 25px #9260ff32,
+          inset 0 1px #ffffff60;
+        justify-content: center;
+        padding: 11px 18px;
+        font-weight: 650;
+      }
+      .primary:hover {
+        background: #d3c0ff;
+      }
+      #run {
+        font-size: 15px;
+        padding: 13px 19px;
+        gap: 10px;
+      }
+      .toggle {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        font-size: 13px;
+        color: #e7e1f8;
+      }
+      .toggle input {
+        appearance: none;
+        position: relative;
+        border: 0;
+        padding: 0;
+        width: 33px;
+        height: 19px;
+        border-radius: 14px;
+        background: #494959;
+        margin: 0;
+        cursor: pointer;
+      }
+      .toggle input:checked {
+        background: #9673ea;
+      }
+      .toggle input:before {
+        content: "";
+        position: absolute;
+        left: 3px;
+        top: 3px;
+        width: 13px;
+        height: 13px;
+        background: white;
+        border-radius: 100%;
+        transition: 0.2s;
+      }
+      .toggle input:checked:before {
+        left: 17px;
+      }
+      .toolbar {
+        margin: 25px 0 14px;
+        flex-wrap: wrap;
+      }
+      .toolbar select,
+      .tiny {
+        font-size: 12px;
+        padding: 6px 10px;
+      }
+      .badge {
+        border-radius: 6px;
+        color: var(--a);
+        font: 11px var(--mono);
+        padding: 5px 8px;
+        background: #292137;
+        white-space: nowrap;
+        display: inline-flex;
+      }
+      .green {
+        color: var(--g);
+        background: #132d2c;
+      }
+      .red {
+        color: var(--r);
+        background: #301f2c;
+      }
+      .blue {
+        color: var(--b);
+        background: #19283e;
+      }
+      .grid,
+      .duo,
+      .tri {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+      }
+      .duo {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .panel {
+        border: 1px solid var(--line);
+        background: var(--panel);
+        border-radius: 14px;
+        min-width: 0;
+        overflow: hidden;
+      }
+      .pad {
+        padding: 20px;
+      }
+      .stage {
+        padding: 18px 18px 16px;
+        border-bottom: 1px solid var(--line);
+      }
+      .stage p {
+        font-size: 13px;
+        margin-top: 4px;
+      }
+      .stage .symbol {
+        display: grid;
+        place-items: center;
+        border-radius: 12px;
+        width: 40px;
+        height: 40px;
+        color: var(--b);
+        background: #1b2841;
+        flex-shrink: 0;
+      }
+      .stage svg {
+        width: 23px;
+        height: 23px;
+      }
+      .panel:nth-child(2) .symbol {
+        background: #2b2341;
+        color: #bf9fff;
+      }
+      .panel:nth-child(3) .symbol {
+        background: #183232;
+        color: var(--g);
+      }
+      .stage small {
+        margin-left: auto;
+        align-self: flex-start;
+      }
+      .scroll {
+        overflow: auto;
+        height: 395px;
+        scrollbar-width: thin;
+        scrollbar-color: #383950 transparent;
+        padding: 0 16px;
+      }
+      .item {
+        padding: 14px 1px;
+        border-bottom: 1px solid #242633;
+        font-size: 13px;
+        overflow-wrap: anywhere;
+      }
+      .item:last-child {
+        border-bottom: 0;
+      }
+      .item p {
+        color: #e5e6f3;
+        margin-top: 8px;
+      }
+      .item small {
+        font-size: 11px;
+      }
+      details {
+        margin-top: 7px;
+      }
+      summary {
+        cursor: pointer;
+        color: var(--sub);
+        font: 12px var(--mono);
+      }
+      pre,
+      textarea {
+        font: 13px/1.7 var(--mono);
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+      .patch {
+        font-size: 12px;
+        padding: 12px 0;
+      }
+      .patch span {
+        display: block;
+        padding: 2px 8px;
+        border-left: 2px solid transparent;
+      }
+      .patch .green {
+        border-color: #57b596;
+      }
+      .patch .red {
+        border-color: #d16880;
+      }
+      .file {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        color: #dbd8ff;
+        font: 12px var(--mono);
+        padding: 13px 0 0;
+      }
+      .empty {
+        display: block;
+        padding: 36px 15px;
+        text-align: center;
+        color: var(--sub);
+      }
+      .live {
+        animation: enter 0.38s backwards;
+      }
+      @keyframes enter {
+        from {
+          transform: translateY(7px);
+          opacity: 0;
+        }
+        to {
+          transform: none;
+          opacity: 1;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+      .pageTitle {
+        margin: 24px 0;
+      }
+      .pageTitle p {
+        margin-top: 8px;
+      }
+      .controls {
+        margin: 18px 0;
+      }
+      .controls input:not([type="range"]) {
+        flex: 1;
+        padding: 12px;
+        width: 100%;
+      }
+      input[type="range"] {
+        width: 100%;
+        padding: 0;
+        accent-color: var(--a);
+        margin: 14px 0 0;
+      }
+      input[type="range"],
+      input[type="checkbox"] {
+        vertical-align: middle;
+      }
+      .legend {
+        display: flex;
+        gap: 18px;
+        flex-wrap: wrap;
+        color: var(--sub);
+        font-size: 12px;
+        margin: 18px 0;
+      }
+      .legend i {
+        display: inline-block;
+        width: 9px;
+        height: 9px;
+        margin-right: 5px;
+        border-radius: 3px;
+      }
+      .bar {
+        display: flex;
+        overflow: hidden;
+        height: 10px;
+        background: #232434;
+        border-radius: 4px;
+        margin: 12px 0 8px;
+      }
+      textarea {
+        width: 100%;
+        resize: vertical;
+        padding: 18px;
+        background: #10111b;
+        min-height: 280px;
+      }
+      #graph {
+        height: 205px;
+        position: relative;
+        margin-top: 16px;
+      }
+      #graph svg {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+      #notice {
+        position: fixed;
+        bottom: 22px;
+        left: 50%;
+        transform: translateX(-50%);
+        border: 1px solid #66528b;
+        background: #29213d;
+        color: #f1e9ff;
+        border-radius: 10px;
+        padding: 12px 18px;
+        box-shadow: 0 6px 18px #0009;
+        z-index: 5;
+      }
+      @media (max-width: 970px) {
+        .grid {
+          grid-template-columns: 1fr 1fr;
+        }
+        .grid .panel:last-child {
+          grid-column: 1/-1;
+        }
+        .path {
+          display: none;
+        }
+        #stats .engine {
+          display: none;
+        }
+        .hero {
+          padding: 22px;
+        }
+        .hero p {
+          max-width: 300px;
+        }
+        #stats {
+          gap: 14px;
+        }
+        #stats div + div {
+          padding-left: 12px;
+        }
+        .brand span {
+          display: none;
+        }
+      }
+      @media (max-width: 710px) {
+        .grid,
+        .duo,
+        .tri {
+          grid-template-columns: 1fr;
+        }
+        .hero {
+          flex-direction: column;
+          align-items: start;
+          gap: 24px;
+        }
+        .cta {
+          align-items: start;
+        }
+        .hero p {
+          max-width: 260px;
+        }
+        #stats div + div {
+          border: 0;
+          padding: 0;
+        }
+        #stats {
+          gap: 6px 16px;
+        }
+        #stats div {
+          font-size: 11px;
+        }
+        meter {
+          display: none;
+        }
+        #stats strong {
+          font-size: 11px;
+        }
+        nav {
+          gap: 22px;
+        }
+        .scroll {
+          height: 300px;
+        }
+        .toolbar .row {
+          flex-wrap: wrap;
+        }
+        .pad {
+          padding: 14px;
+        }
+        .row {
+          min-width: 0;
+        }
+        .path {
+          display: none;
+        }
+        header {
+          padding-bottom: 5px;
+        }
+        .brand {
+          font-size: 17px;
+        }
+        .brand svg {
+          width: 30px;
+        }
+        .toolbar {
+          gap: 10px;
+        }
+        .spread {
+          flex-wrap: wrap;
+        }
+        .hero {
+          isolation: isolate;
+        }
+        #sky {
+          opacity: 0.5;
+        }
+        select {
+          max-width: 100%;
+        }
+      }
+      nav button {
+        flex: none;
+      }
+      @media (max-width: 710px) {
+        nav {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 0 10px;
+        }
+        nav button {
+          font-size: 12px;
+          padding: 9px 0;
+          gap: 6px;
+        }
+        #notice {
+          width: 90%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="frame">
+      <header class="spread">
+        <div class="brand">
+          <svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true">
+            <path fill="#b79aff" d="M19 3A17 17 0 1 0 36 23 14 14 0 0 1 19 3" />
+            <path
+              fill="#dfd0ff"
+              d="M28 1q0 10 10 10-10 0-10 10 0-10-10-10 10 0 10-10M15 19q0 5 5 5-5 0-5 5 0-5-5-5 5 0 5-5"
+            /></svg
+          >dream-mem<span>Observatory</span>
+        </div>
+        <div class="row">
+          <small class="path" id="path"></small
+          ><select id="scope" aria-label="Active scope">
+            <option value="main">main (Personal)</option>
+            <option>group:team-eng</option>
+          </select>
+        </div>
+      </header>
+      <nav aria-label="Observatory views" id="nav"></nav>
+      <div id="stats"></div>
+      <main>
+        <section id="studio">
+          <div class="hero spread">
+            <svg
+              id="sky"
+              preserveAspectRatio="xMidYMid slice"
+              viewBox="0 0 1200 210"
+              aria-hidden="true"
+            ></svg>
+            <div>
+              <div class="eyebrow">Memory consolidation</div>
+              <h1>Dream Cycle Studio</h1>
+              <p>Review daily notes, filter noise and promote lasting facts.</p>
+            </div>
+            <div class="cta">
+              <button
+                class="primary"
+                id="run"
+                title="Trigger Dream Cycle (Light → Deep → REM)"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                >
+                  <path d="M10 3A9 9 0 1 0 21 14 8 8 0 0 1 10 3Z" />
+                  <path d="M17 2v8m-4-4h8" /></svg
+                >Trigger Dream Cycle
+              </button>
+              <label class="toggle"
+                ><input type="checkbox" id="dry" checked />Dry run · preview
+                only</label
+              >
+            </div>
+          </div>
+          <div class="toolbar spread">
+            <div class="row">
+              <h2>Consolidation pipeline</h2>
+              <span class="badge" id="state" aria-live="polite">Loading</span>
+            </div>
+            <div class="row">
+              <small>Run history</small
+              ><select aria-label="Run history" id="history"></select>
+            </div>
+          </div>
+          <div class="grid" id="stages"></div>
+          <div id="diffs"></div>
+        </section>
+        <section hidden id="rag">
+          <div class="pageTitle">
+            <h1>Hybrid RAG Inspector</h1>
+            <p>Explore the contribution of each score to the final ranking.</p>
+          </div>
+          <div class="controls">
+            <input
+              type="search"
+              id="query"
+              aria-label="Search memory"
+              value="testing preferences and architecture"
+            /><button class="primary" id="go">Search</button>
+          </div>
+          <div class="tri panel pad" id="sliders"></div>
+          <div class="legend" id="legend"></div>
+          <div id="hits"></div>
+        </section>
+        <section hidden id="privacy">
+          <div class="pageTitle">
+            <h1>Privacy Boundary Sandbox</h1>
+            <p>
+              Owner comparison of two independent scope searches. Shared project
+              instructions can appear on both sides.
+            </p>
+          </div>
+          <div class="controls">
+            <input
+              aria-label="Privacy query"
+              value="What is my flight time and testing preference?"
+              id="sensitive"
+            /><button id="compare" class="primary">Compare</button>
+          </div>
+          <div id="proof"></div>
+        </section>
+        <section hidden id="vault">
+          <div class="pageTitle">
+            <h1>Markdown Vault</h1>
+            <p>
+              Manage the source files and inspect learned procedures and
+              notifications.
+            </p>
+          </div>
+          <div class="panel pad">
+            <div class="spread" style="margin-bottom: 12px">
+              <select aria-label="Open Markdown file" id="files"></select>
+              <div class="row">
+                <small id="saved"></small
+                ><button id="save" class="primary tiny">
+                  Save &amp; re-index
+                </button>
+              </div>
+            </div>
+            <textarea
+              aria-label="Markdown editor"
+              id="editor"
+              spellcheck="false"
+            ></textarea>
+          </div>
+          <div class="duo" id="personal" style="margin-top: 18px">
+            <div class="panel pad">
+              <div class="spread">
+                <h2>Skill library</h2>
+                <button id="distill" class="tiny">Distill 12-tool trace</button>
+              </div>
+              <div id="skills"></div>
+              <pre id="skillbody"></pre>
+            </div>
+            <div class="panel pad">
+              <div class="spread">
+                <h2>Heartbeat timeline</h2>
+                <span class="badge" id="threshold"></span>
+              </div>
+              <div id="graph"></div>
+              <div class="legend">
+                <span style="color: var(--g)">● NO_REPLY</span
+                ><span style="color: var(--r)">● ALERT</span>
+              </div>
+              <div class="controls">
+                <input
+                  aria-label="Test event"
+                  id="event"
+                  value="Failing prod alerts"
+                /><button id="check">Check</button>
+              </div>
+              <p id="decision"></p>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+    <div id="notice" role="alert" hidden></div>
+    <script>
+      "use strict";
+      const $ = (id) => document.getElementById(id);
+      const esc = (v) =>
+        String(v ?? "").replace(
+          /[&<>"']/g,
+          (c) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            })[c],
+        );
+      const api = async (path, params = null, method = "POST") => {
+        const resp = await fetch(
+          "/api/" + path,
+          params
+            ? {
+                method,
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(params),
+              }
+            : {},
+        );
+        if (!resp.ok) {
+          const data = await resp.json();
+          throw Error(
+            typeof data.detail === "string" ? data.detail : "Invalid input",
+          );
+        }
+        return resp.json();
+      };
+      let timer,
+        version = 0,
+        ranking = 0,
+        active = 0,
+        historyList = [],
+        preview = null,
+        sha = "",
+        chart;
+      const scope = () => $("scope").value;
+      const param = () => "?scope=" + encodeURIComponent(scope());
+      const fmt = (d) =>
+        d
+          ? new Date(d).toLocaleString(undefined, {
+              month: "short",
+              day: "numeric",
+              hour: "2-digit",
+              minute: "2-digit",
+            })
+          : "Never";
+      const tell = (msg) => {
+        clearTimeout(timer);
+        $("notice").textContent = msg;
+        $("notice").hidden = false;
+        timer = setTimeout(() => ($("notice").hidden = true), 4600);
+      };
+      window.onunhandledrejection = (e) => tell(e.reason.message);
+      const empty = (msg) => '<div class="empty">' + esc(msg) + "</div>";
+      const icon = (d) =>
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' +
+        d +
+        '"/></svg>';
+      const pages = ["studio", "rag", "privacy", "vault"];
+      const names = [
+        "Dream Cycle Studio",
+        "Hybrid RAG",
+        "Privacy Sandbox",
+        "Vault & Skills",
+      ];
+      const icons = [
+        "M9 3A9 9 0 1 0 21 15 9 9 0 0 1 9 3 M17 3v6m-3-3h6",
+        "M17 10a7 7 0 1 0-14 0 7 7 0 1 0 14 0m-2 5 6 6",
+        "M12 2 3 6v5q0 7 9 11 9-4 9-11V6Z M8 12l3 3 5-6",
+        "M3 5h7l2 3h9v12H3z",
+      ];
+      $("nav").innerHTML = names
+        .map((n, i) => "<button>" + icon(icons[i]) + n + "</button>")
+        .join("");
+      [...$("nav").children].forEach((el, i) => (el.onclick = () => show(i)));
+      function show(i) {
+        active = i;
+        pages.forEach((p, j) => {
+          $(p).hidden = i !== j;
+          $("nav").children[j].setAttribute("aria-selected", i === j);
+        });
+        if (i === 1) search();
+        if (i === 2) compare();
+        if (i === 3) vault();
+      }
+      function sky() {
+        let svg =
+          '<defs><linearGradient id="wave"><stop stop-color="#bf98ff" stop-opacity="0"/><stop offset=".42" stop-color="#9378f3"/><stop offset=".74" stop-color="#be99ff"/><stop offset="1" stop-color="#8b76fe" stop-opacity="0"/></linearGradient><radialGradient id="halo"><stop stop-color="#ba91ff" stop-opacity=".3"/><stop offset="1" stop-color="#9164ec" stop-opacity="0"/></radialGradient></defs><circle fill="url(#halo)" cx="729" cy="82" r="147"/>';
+        for (let i = 1; i < 73; i++) {
+          const x = 405 + ((i * 89) % 730),
+            y = (i * 71) % 197;
+          svg +=
+            '<circle cx="' +
+            x +
+            '" cy="' +
+            y +
+            '" r="' +
+            (i % 5 === 0 ? 1.3 : 0.65) +
+            '" fill="#e7d3ff" opacity="' +
+            (0.28 + (i % 6) / 10) +
+            '"/>';
+        }
+        svg +=
+          '<path fill="#e3ccff" d="M726 33a41 41 0 1 0 43 56 36 36 0 0 1-43-56"/><path fill="#fff0ff" d="M773 28q0 11 10 11-10 0-10 11 0-11-10-11 10 0 10-11 M680 75q0 6 6 6-6 0-6 6 0-6-6-6 6 0 6-6"/>';
+        for (let i = 0; i < 36; i++)
+          svg +=
+            '<path d="M310 ' +
+            (179 + i * 1.3) +
+            " Q490 " +
+            (260 - i * 4.4) +
+            " 610 " +
+            (154 + i * 2.5) +
+            " T830 " +
+            (128 + i * 2.45) +
+            " T1110 " +
+            (180 + i * 3) +
+            '" fill="none" stroke="url(#wave)" stroke-width=".85" opacity="' +
+            (0.62 - i * 0.011) +
+            '"/>';
+        $("sky").innerHTML = svg;
+      }
+      sky();
+      const stageIcons = [
+        "M2 14h20M4 18h16M7 22h10M6 14a6 6 0 0 1 12 0M12 2v3m8 0-2 2M4 5l2 2",
+        icons[0],
+        "M12 2q0 10 10 10-10 0-10 10 0-10-10-10 10 0 10-10M19 2v5m-2-3h4",
+      ];
+      function resetStages() {
+        $("stages").innerHTML = ["Light", "Deep", "REM"]
+          .map(
+            (s, i) =>
+              '<article class="panel"><div class="stage row"><div class="symbol">' +
+              icon(stageIcons[i]) +
+              "</div><div><h2>" +
+              s +
+              " sleep</h2><p>" +
+              [
+                "Score daily memories",
+                "Prune noise & extract facts",
+                "Consolidate Markdown",
+              ][i] +
+              "</p></div><small>0" +
+              (i + 1) +
+              '</small></div><div class="scroll" id="step' +
+              i +
+              '">' +
+              empty("Waiting for " + s + " sleep") +
+              "</div></article>",
+          )
+          .join("");
+        $("diffs").innerHTML = "";
+      }
+      const pill = (s, c = "") =>
+        '<span class="badge ' + c + '">' + esc(s) + "</span>";
+      const entry = (label, color, body, right = "", more = "") =>
+        '<div class="item live"><div class="spread">' +
+        pill(label, color) +
+        "<small>" +
+        esc(right) +
+        "</small></div><p>" +
+        esc(body) +
+        "</p>" +
+        more +
+        "</div>";
+      function light(d) {
+        $("step0").innerHTML =
+          d.entries
+            .slice()
+            .reverse()
+            .map((e) => {
+              let [label, c] = {
+                CANDIDATE_PROMOTE: ["Promote", "green"],
+                CANDIDATE_PRUNE: ["Prune", "red"],
+                KEEP_DAILY: ["Keep", "blue"],
+              }[e.decision];
+              return entry(
+                label,
+                c,
+                e.content,
+                e.score.toFixed(3),
+                "<details><summary>" +
+                  esc(e.source_file.slice(7)) +
+                  " · L" +
+                  e.line +
+                  "</summary><small>Recurrence " +
+                  e.recurrence.toFixed(2) +
+                  " · Recency " +
+                  e.recency.toFixed(2) +
+                  " · Durability " +
+                  e.durability.toFixed(2) +
+                  " · Hits " +
+                  e.retrieval_hits +
+                  "</small></details>",
+              );
+            })
+            .join("") || empty("No unconsolidated daily notes in this window.");
+      }
+      function deep(d) {
+        $("step1").innerHTML =
+          (d.needs_review || [])
+            .map((x) => entry("Review", "blue", x.new, x.reason))
+            .join("") +
+          d.contradictions
+            .map((x) => entry("Update", "", x.old + " → " + x.new, x.target))
+            .join("") +
+            d.pruned_items
+              .map((x) =>
+                entry("Archive", "red", x.content, x.source_file.slice(7)),
+              )
+              .slice(0, 1)
+              .join("") +
+            d.extracted
+              .map((x) => entry("Extract", "green", x.content, x.target))
+              .join("") +
+            d.pruned_items
+              .slice(1)
+              .map((x) =>
+                entry("Archive", "red", x.content, x.source_file.slice(7)),
+              )
+              .join("") || empty("No changes proposed.");
+      }
+      function patch(name, value) {
+        return (
+          '<div class="file">' +
+          esc(name) +
+          '</div><pre class="patch">' +
+          value
+            .trimEnd()
+            .split("\n")
+            .map(
+              (line) =>
+                '<span class="' +
+                (line.startsWith("+")
+                  ? "green"
+                  : line.startsWith("-")
+                    ? "red"
+                    : line.startsWith("@@")
+                      ? "blue"
+                      : "") +
+                '">' +
+                (esc(line) || " ") +
+                "</span>",
+            )
+            .join("") +
+          "</pre>"
+        );
+      }
+      function rem(d) {
+        const files = Object.entries(d.markdown_diffs),
+          durable = files.filter(([n]) => !n.includes("/")),
+          other = files.filter(([n]) => n.includes("/"));
+        $("step2").innerHTML =
+          durable.map(([n, v]) => patch(n, v)).join("") ||
+          empty("No durable edits in this cycle.");
+        $("diffs").innerHTML =
+          (files.length
+            ? '<div class="toolbar spread"><h2>Markdown changes</h2><small>' +
+              d.rem_stats.promoted +
+              " promoted · " +
+              d.deep_stats.pruned +
+              " archived · " +
+              d.rem_stats.superseded +
+              " superseded</small></div>"
+            : "") +
+          '<div class="duo">' +
+          durable
+            .map(([n, v]) => '<div class="panel pad">' + patch(n, v) + "</div>")
+            .join("") +
+          "</div>" +
+          (other.length
+            ? '<details class="panel pad" style="margin-top:14px"><summary>Daily and archive diffs (' +
+              other.length +
+              ")</summary>" +
+              other.map(([n, v]) => patch(n, v)).join("") +
+              "</details>"
+            : "");
+        $("state").textContent = d.dry_run
+          ? "Preview · " + d.light_stats.entries.length + " notes"
+          : "Committed · " + fmt(d.started_at);
+      }
+      function render(d) {
+        resetStages();
+        light(d.light_stats);
+        deep({ ...d.deep_stats, pruned_items: d.pruned_items });
+        rem(d);
+      }
+      async function stats() {
+        const v = version,
+          d = await api("status" + param());
+        if (v !== version) return;
+        $("path").textContent = d.workspace;
+        $("path").title = d.workspace;
+        $("stats").innerHTML =
+          '<div>Turn-1 context <meter min="0" max="' +
+          d.window_limit +
+          '" value="' +
+          d.token_count +
+          '"></meter><strong>' +
+          d.token_count +
+          " tok</strong></div><div>Active chunks <strong>" +
+          d.active_chunks +
+          "</strong></div><div>Last dream <strong>" +
+          fmt(d.last_dream) +
+          '</strong></div><div class="engine"><i class="dot"></i>' +
+          esc(d.provider) +
+          "</div>";
+      }
+      async function historyMenu() {
+        const v = version,
+          items = await api("dream" + param());
+        if (v !== version) return;
+        historyList = items;
+        $("history").innerHTML =
+          '<option value="preview">Current preview</option>' +
+          items
+            .map(
+              (r, i) =>
+                '<option value="' +
+                i +
+                '">' +
+                fmt(r.started_at) +
+                " · " +
+                esc(r.run_id.slice(-5)) +
+                "</option>",
+            )
+            .join("");
+      }
+      $("history").onchange = async () => {
+        const v = version;
+        if ($("history").value === "preview") {
+          preview = await api("dream", { scope: scope(), dry_run: true });
+          if (v === version) render(preview);
+        } else render(historyList[+$("history").value]);
+      };
+      $("run").onclick = async () => {
+        const dry = $("dry").checked;
+        resetStages();
+        $("state").textContent = "Scanning notes";
+        const locked = ["scope", "run", "dry", "history"];
+        locked.forEach((k) => ($(k).disabled = true));
+        try {
+          const r = await fetch("/api/dream/stream", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ scope: scope(), dry_run: dry }),
+          });
+          if (!r.ok) throw Error("Unable to start dream cycle");
+          let buffer = "";
+          const reader = r.body
+            .pipeThrough(new TextDecoderStream())
+            .getReader();
+          while (true) {
+            const { done, value } = await reader.read();
+            if (done) break;
+            buffer += value;
+            const packets = buffer.split("\n\n");
+            buffer = packets.pop();
+            for (const p of packets) {
+              const [kind, body] = p.split("\n"),
+                stage = kind.slice(7),
+                data = JSON.parse(body.slice(6));
+              if (stage === "error") throw Error(data.detail);
+              $("state").textContent = stage + " sleep";
+              if (stage === "light") light(data);
+              if (stage === "deep") deep(data);
+              if (stage === "rem") {
+                rem(data);
+                if (dry) preview = data;
+              }
+              if (stage !== "rem")
+                await new Promise((resolve) => setTimeout(resolve, 430));
+            }
+          }
+          await Promise.all([stats(), historyMenu()]);
+          $("history").value = dry ? "preview" : "0";
+        } catch (err) {
+          $("state").textContent = "Interrupted";
+          tell(err.message);
+        } finally {
+          locked.forEach((k) => ($(k).disabled = false));
+        }
+      };
+      const sliders = [
+        ["alpha", "Semantic weight", 0, 1, 0.05, 0.7],
+        ["decay_days", "Half-life (days)", 1, 120, 1, 30],
+        ["mmr_lambda", "MMR relevance λ", 0, 1, 0.05, 0.7],
+      ];
+      $("sliders").innerHTML = sliders
+        .map(
+          ([id, title, min, max, step, val]) =>
+            '<label><span class="spread">' +
+            title +
+            '<output id="' +
+            id +
+            'Out">' +
+            val +
+            '</output></span><input type="range" id="' +
+            id +
+            '" min="' +
+            min +
+            '" max="' +
+            max +
+            '" step="' +
+            step +
+            '" value="' +
+            val +
+            '"></label>',
+        )
+        .join("");
+      const colors = ["#ae93ff", "#70bafa", "#efad73", "#f38198"];
+      $("legend").innerHTML = ["Vector", "BM25", "Decay loss", "MMR penalty"]
+        .map(
+          (name, i) =>
+            '<span><i style="background:' +
+            colors[i] +
+            '"></i>' +
+            name +
+            "</span>",
+        )
+        .join("");
+      const fileLink = (h) =>
+        '<a target="_blank" rel="noopener" href="/api/files?raw=true&amp;scope=' +
+        encodeURIComponent(h.scope) +
+        "&amp;path=" +
+        encodeURIComponent(h.source_file) +
+        '">' +
+        esc(h.source_file) +
+        " · L" +
+        h.line_range[0] +
+        "</a>";
+      async function search() {
+        const seq = ++ranking,
+          v = version,
+          options = { scope: scope(), query: $("query").value };
+        sliders.forEach(([id]) => {
+          options[id] = +$(id).value;
+          $(id + "Out").textContent = $(id).value;
+        });
+        const hits = await api("search", options);
+        if (seq !== ranking || v !== version) return;
+        $("hits").innerHTML =
+          hits
+            .map((h) => {
+              const a = options.alpha,
+                l = options.mmr_lambda;
+              const values = [
+                l * a * h.vec_score,
+                l * (1 - a) * h.bm25_score,
+                l * (h.hybrid_score - h.decayed_score),
+                h.mmr_penalty,
+              ];
+              const bar = values
+                .map(
+                  (x, i) =>
+                    '<div title="' +
+                    x.toFixed(6) +
+                    '" style="width:' +
+                    100 * Math.abs(x) +
+                    "%;background:" +
+                    colors[i] +
+                    '"></div>',
+                )
+                .join("");
+              return (
+                '<div class="panel pad" style="margin-top:12px"><div class="spread"><div class="row">' +
+                pill("#" + h.final_rank) +
+                fileLink(h) +
+                "</div><small>MMR " +
+                h.mmr_score.toFixed(4) +
+                '</small></div><div style="margin-top:10px">' +
+                esc(h.content) +
+                '</div><div class="bar">' +
+                bar +
+                "</div><small>λ × vector " +
+                values[0].toFixed(4) +
+                " + lexical " +
+                values[1].toFixed(4) +
+                " − decay " +
+                values[2].toFixed(4) +
+                " − penalty " +
+                values[3].toFixed(4) +
+                "</small><details><summary>Full score trace</summary><pre>" +
+                esc(JSON.stringify(h, null, 2)) +
+                "</pre></details></div>"
+              );
+            })
+            .join("") || empty("No hits for this query.");
+      }
+      let debounce;
+      ["query", ...sliders.map((a) => a[0])].forEach(
+        (id) =>
+          ($(id).oninput = () => {
+            clearTimeout(debounce);
+            debounce = setTimeout(search, 140);
+          }),
+      );
+      $("go").onclick = search;
+      async function compare() {
+        const v = version;
+        if (scope() !== "main") {
+          $("proof").innerHTML = empty(
+            "Select main (Personal) to use the owner comparison.",
+          );
+          return;
+        }
+        const d = await api("privacy-test", { query: $("sensitive").value });
+        if (v !== version) return;
+        $("proof").innerHTML =
+          '<div class="duo">' +
+          ["main", "group"]
+            .map(
+              (k) =>
+                '<article class="panel pad"><div class="spread"><h2>' +
+                esc(k === "main" ? "main · Personal" : d.group_scope) +
+                "</h2>" +
+                pill(
+                  k === "main"
+                    ? d.main.length + " results"
+                    : d.leaked_hits + " leaked hits",
+                  k === "main" ? "" : d.leaked_hits ? "red" : "green",
+                ) +
+                "</div>" +
+                (d[k]
+                  .map(
+                    (h) =>
+                      '<div class="item">' +
+                      fileLink(h) +
+                      "<p>" +
+                      esc(h.content) +
+                      "</p></div>",
+                  )
+                  .join("") || empty("No scoped matches.")) +
+                "</article>",
+            )
+            .join("") +
+          '</div><p class="small" style="margin-top:10px">Leak count checks source scope and personal file provenance for these results.</p>';
+      }
+      $("compare").onclick = compare;
+      $("sensitive").onkeydown = (e) => {
+        if (e.key === "Enter") compare();
+      };
+      async function openFile() {
+        const v = version,
+          name = $("files").value;
+        if (!name) {
+          $("editor").value = "";
+          $("save").disabled = true;
+          return;
+        }
+        const d = await api(
+          "files" + param() + "&path=" + encodeURIComponent(name),
+        );
+        if (v !== version || name !== $("files").value) return;
+        sha = d.sha256;
+        $("editor").value = d.content;
+        $("saved").textContent = "";
+        $("save").disabled = $("editor").readOnly =
+          scope() !== "main" && name === "AGENTS.md";
+      }
+      $("files").onchange = openFile;
+      $("editor").oninput = () => ($("saved").textContent = "Unsaved");
+      $("save").onclick = async () => {
+        const v = version,
+          name = $("files").value;
+        const d = await api(
+          "files",
+          {
+            scope: scope(),
+            path: name,
+            content: $("editor").value,
+            sha256: sha,
+          },
+          "PUT",
+        );
+        if (v !== version || name !== $("files").value) return;
+        sha = d.sha256;
+        $("saved").textContent = "Saved";
+        await stats();
+        if (scope() === "main") timeline();
+      };
+      async function skillList() {
+        const v = version,
+          data = await api("skills");
+        if (v !== version) return;
+        $("skills").innerHTML =
+          data
+            .map(
+              (m, i) =>
+                '<div class="item"><div class="spread"><button class="tiny" data-index="' +
+                i +
+                '">' +
+                esc(m.name) +
+                "</button>" +
+                pill(m.tokens + " tok · header") +
+                "</div><p>" +
+                esc(m.description) +
+                "</p></div>",
+            )
+            .join("") || empty("No skills yet.");
+        $("skills")
+          .querySelectorAll("button")
+          .forEach(
+            (b) =>
+              (b.onclick = async () => {
+                const d = await api(
+                  "skills?name=" +
+                    encodeURIComponent(data[b.dataset.index].name),
+                );
+                if (v !== version) return;
+                $("skillbody").textContent =
+                  d.tokens + " tok · expanded\n\n" + d.content;
+              }),
+          );
+      }
+      $("distill").onclick = async () => {
+        const v = version,
+          d = await api("skills", { session_id: "release-review" });
+        if (v !== version) return;
+        tell(
+          d.name
+            ? "Reviewed " + d.tool_calls + " tool calls · " + d.name
+            : d.reason,
+        );
+        await skillList();
+        stats();
+      };
+      async function timeline() {
+        const v = version,
+          d = await api("heartbeat");
+        if (v !== version) return;
+        $("threshold").textContent = "Threshold " + d.threshold;
+        if (chart) {
+          chart.destroy();
+          chart = null;
+        }
+        if (!d.events.length) {
+          $("graph").innerHTML = empty("Check an event to begin the timeline.");
+          return;
+        }
+        const ys = d.events.map((e) => e.urgency),
+          cs = d.events.map((e) =>
+            e.decision === "ALERT" ? "#ff909e" : "#6be1be",
+          );
+        if (window.Chart) {
+          $("graph").innerHTML = '<canvas id="chart"></canvas>';
+          chart = new Chart($("chart"), {
+            type: "line",
+            data: {
+              labels: d.events.map((e) => fmt(e.timestamp) + " " + e.decision),
+              datasets: [
+                {
+                  label: "Urgency",
+                  data: ys,
+                  pointBackgroundColor: cs,
+                  borderColor: "#a594eb",
+                  borderWidth: 1.6,
+                },
+                {
+                  label: "Threshold",
+                  data: ys.map(() => d.threshold),
+                  borderColor: "#eda375",
+                  borderDash: [5, 5],
+                  pointRadius: 0,
+                },
+              ],
+            },
+            options: {
+              maintainAspectRatio: false,
+              scales: { x: { display: false }, y: { min: 0, max: 1 } },
+              plugins: { legend: { display: false } },
+            },
+          });
+          return;
+        }
+        const x = (i) => 22 + (455 * i) / Math.max(1, ys.length - 1),
+          y = (n) => 164 - 150 * n;
+        $("graph").innerHTML =
+          '<svg viewBox="0 0 500 190" role="img" aria-label="Event urgency over time">' +
+          [0, 0.25, 0.5, 0.75, 1]
+            .map((n) => '<path stroke="#313349" d="M20 ' + y(n) + 'h460"/>')
+            .join("") +
+          '<path stroke="#eca175" stroke-dasharray="6 5" d="M20 ' +
+          y(d.threshold) +
+          'h460"/><polyline stroke="#b29aff" stroke-width="2" fill="none" points="' +
+          ys.map((s, i) => x(i) + "," + y(s)).join(" ") +
+          '"/>' +
+          ys
+            .map(
+              (s, i) =>
+                '<circle cx="' +
+                x(i) +
+                '" cy="' +
+                y(s) +
+                '" r="4" fill="' +
+                cs[i] +
+                '"><title>' +
+                fmt(d.events[i].timestamp) +
+                " · " +
+                s +
+                " · " +
+                d.events[i].decision +
+                "</title></circle>",
+            )
+            .join("") +
+          '<g fill="#adb0c4" font-size="12"><text x="20" y="187">' +
+          fmt(d.events[0].timestamp) +
+          '</text><text text-anchor="end" x="480" y="187">' +
+          fmt(d.events.at(-1).timestamp) +
+          "</text></g></svg>";
+      }
+      $("check").onclick = async () => {
+        const v = version,
+          d = await api("heartbeat", { events: [{ title: $("event").value }] });
+        if (v !== version) return;
+        $("decision").textContent =
+          d.decision + " · " + d.urgency + " " + d.summary;
+        timeline();
+      };
+      async function vault() {
+        const v = version,
+          files = await api("files" + param());
+        if (v !== version) return;
+        $("files").innerHTML = files
+          .map((n) => "<option>" + esc(n) + "</option>")
+          .join("");
+        $("files").value = files.includes("MEMORY.md") ? "MEMORY.md" : files[0];
+        openFile();
+        $("personal").hidden = scope() !== "main";
+        if (scope() === "main") {
+          skillList();
+          timeline();
+        }
+      }
+      async function refresh() {
+        $("notice").hidden = true;
+        $("notice").textContent = "";
+        $("threshold").textContent = "";
+        $("saved").textContent = "";
+        if (chart) {
+          chart.destroy();
+          chart = null;
+        }
+        const v = ++version;
+        resetStages();
+        $("state").textContent = "Previewing";
+        $("stats").innerHTML = "";
+        [
+          "hits",
+          "proof",
+          "skills",
+          "graph",
+          "decision",
+          "skillbody",
+          "history",
+          "files",
+        ].forEach((k) => ($(k).innerHTML = ""));
+        $("editor").value = "";
+        $("personal").hidden = true;
+        historyList = [];
+        preview = null;
+        $("dry").checked = true;
+        $("compare").disabled = scope() !== "main";
+        $("run").disabled = true;
+        if (scope() !== "main") {
+          $("sensitive").value = "";
+          $("query").value = "inventory";
+          $("event").value = "";
+        } else {
+          $("sensitive").value =
+            "What is my flight time and testing preference?";
+          $("query").value = "testing preferences and architecture";
+          $("event").value = "Failing prod alerts";
+        }
+        show(active);
+        try {
+          const [, , d] = await Promise.all([
+            stats(),
+            historyMenu(),
+            api("dream", { scope: scope(), dry_run: true }),
+          ]);
+          if (v === version) {
+            preview = d;
+            render(d);
+          }
+        } finally {
+          if (v === version) $("run").disabled = false;
+        }
+      }
+      $("scope").onchange = refresh;
+      refresh();
+    </script>
+  </body>
+</html>

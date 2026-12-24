@@ -1,0 +1,1 @@
+"""Local Dream Observatory."""

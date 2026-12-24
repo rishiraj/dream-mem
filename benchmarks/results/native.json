@@ -1,0 +1,44 @@
+{
+  "pi": {
+    "version": "1.11.0",
+    "capture": true,
+    "payloads_with_recall": [
+      true
+    ]
+  },
+  "opencode": {
+    "version": "1.19.6",
+    "capture": true,
+    "payloads_with_recall": [
+      true,
+      true
+    ]
+  },
+  "opencode_v2": {
+    "version": "opencode v2.6.7",
+    "capture": true,
+    "payloads_with_recall": [
+      false,
+      true
+    ]
+  },
+  "hermes": {
+    "provider_loader": true,
+    "manager_recall": true
+  },
+  "tinyagent": {
+    "two_agents": true,
+    "recall": true
+  },
+  "openclaw": {
+    "manifest": true,
+    "gateway_tested": false,
+    "registered": [
+      "before_prompt_build",
+      "before_compaction",
+      "agent_end"
+    ],
+    "deniedContexts": 5,
+    "recall": true
+  }
+}

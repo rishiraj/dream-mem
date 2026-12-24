@@ -1,0 +1,95 @@
+"""dream-mem managed adapter. Native Hermes MemoryProvider with a separate Python environment."""
+
+import json
+import subprocess
+from pathlib import Path
+
+try:
+    from hermes_sdk import Plugin
+    from hermes_sdk.memory import MemoryProvider
+except ImportError:
+    from agent.memory_provider import MemoryProvider
+
+    Plugin = None
+CONFIG = json.loads(__DREAM_CONFIG__)
+
+
+class DreamProvider(MemoryProvider):
+    name = "dream-mem"
+    session = ""
+    enabled = False
+
+    def is_available(self):
+        return Path(CONFIG["command"][0]).is_file()
+
+    def initialize(self, session_id, **kwargs):
+        self.session = session_id
+        # A multiplexed gateway must never inherit a CLI user's scope.
+        self.enabled = (
+            kwargs.get("platform", "cli") in (None, "cli", "terminal", "tui", "local")
+            and kwargs.get("agent_context", "primary") in ("primary", None)
+            and Path(kwargs.get("hermes_home") or CONFIG["home"]).resolve()
+            == Path(CONFIG["home"])
+        )
+
+    def _run(self, action, session="", **event):
+        if not self.enabled:
+            return {}
+        command = CONFIG["command"]
+        result = subprocess.run(
+            command,
+            input=json.dumps(dict(action=action, session=session or self.session, **event))
+            + "\n",
+            text=True,
+            capture_output=True,
+            timeout=60,
+            check=True,
+        )
+        data = json.loads(result.stdout)
+        if data.get("error"):
+            raise RuntimeError("dream-mem " + data["error"])
+        return data
+
+    def prefetch(self, query, *, session_id=""):
+        return self._run("recall", session_id, query=query).get("context", "")
+
+    def sync_turn(
+        self, user_content, assistant_content, *, session_id="", messages=None, turn_author=None
+    ):
+        if turn_author and turn_author.get("is_bot"):
+            return
+        rows = messages or [
+            {"role": "user", "content": user_content},
+            {"role": "assistant", "content": assistant_content},
+        ]
+        self._run("checkpoint", session_id, messages=rows)
+
+    def on_session_end(self, messages):
+        self._run(
+            "finish",
+            messages=messages,
+            success=bool(
+                messages
+                and messages[-1].get("role") == "assistant"
+                and not messages[-1].get("error")
+            ),
+        )
+
+    def on_pre_compress(self, messages):
+        self._run("checkpoint", messages=messages)
+        return ""
+
+    def on_session_switch(self, new_session_id, **kwargs):
+        self.session = new_session_id
+
+    def get_tool_schemas(self):
+        return []
+
+
+if Plugin is not None:
+    plugin = Plugin()
+    plugin.memory(DreamProvider)
+else:
+
+    def register(ctx):
+        ctx.register_memory_provider(DreamProvider())

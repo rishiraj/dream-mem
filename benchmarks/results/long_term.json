@@ -1,0 +1,614 @@
+[
+  {
+    "encoder": "local",
+    "promote": false,
+    "setup_ms": 34.87,
+    "promotions": 0,
+    "recall_at_1": 0.05,
+    "recall_at_3": 0.05,
+    "mrr_at_8": 0.06,
+    "p50_ms": 9.82,
+    "p95_ms": 11.89,
+    "questions": [
+      {
+        "query": "Who makes the electric automobile's power source?",
+        "expected": "The car uses a battery from Mistral.",
+        "rank": null,
+        "first": "The pipeline diagram uses purple arrows.",
+        "ms": 11.85
+      },
+      {
+        "query": "Where are the regular SQL snapshots kept?",
+        "expected": "The database uses an hourly backup on Birch.",
+        "rank": null,
+        "first": "The finance report uses aggregate totals.",
+        "ms": 9.18
+      },
+      {
+        "query": "Who signs off on overnight work?",
+        "expected": "The night shift requires approval from Daria.",
+        "rank": null,
+        "first": "The network uses two subnets.",
+        "ms": 10.96
+      },
+      {
+        "query": "Where should client complaints be emailed?",
+        "expected": "Customer support uses a mailbox named Olive.",
+        "rank": null,
+        "first": "The service uses a new monitoring dashboard.",
+        "ms": 11.53
+      },
+      {
+        "query": "Which credential is needed for shipping a new release?",
+        "expected": "The deploy pipeline requires a token from Juniper.",
+        "rank": null,
+        "first": "The application uses a new logo.",
+        "ms": 9.75
+      },
+      {
+        "query": "Who provides food for the staff canteen?",
+        "expected": "The cafeteria uses a supplier named Alba.",
+        "rank": null,
+        "first": "The printer uses a static IP address.",
+        "ms": 9.93
+      },
+      {
+        "query": "What typeface is shown on our homepage?",
+        "expected": "The website uses a font named Fir.",
+        "rank": null,
+        "first": "The office uses standing desks.",
+        "ms": 12.58
+      },
+      {
+        "query": "How do I unlock the storage building?",
+        "expected": "The warehouse uses a keypad code of 4381.",
+        "rank": null,
+        "first": "The finance report uses aggregate totals.",
+        "ms": 9.89
+      },
+      {
+        "query": "Where do phone app failures get reported?",
+        "expected": "The mobile application uses a crash reporter called Flint.",
+        "rank": 5,
+        "first": "The finance report uses aggregate totals.",
+        "ms": 6.25
+      },
+      {
+        "query": "When are bills due for accounting?",
+        "expected": "The finance department requires invoices by Friday.",
+        "rank": null,
+        "first": "The desk booking system uses a calendar.",
+        "ms": 6.99
+      },
+      {
+        "query": "Who greets guests at reception?",
+        "expected": "The office requires visitors to check in with Marta.",
+        "rank": null,
+        "first": "The service uses a new monitoring dashboard.",
+        "ms": 11.56
+      },
+      {
+        "query": "Which purifier makes our tap supply safe to drink?",
+        "expected": "The kitchen uses a filter called Moss for drinking water.",
+        "rank": 1,
+        "first": "The kitchen uses a filter called Moss for drinking water.",
+        "ms": 8.16
+      },
+      {
+        "query": "Where are outgoing emails buffered?",
+        "expected": "The mailing service uses a queue named Rubybell.",
+        "rank": null,
+        "first": "The backup team uses a daily standup.",
+        "ms": 7.29
+      },
+      {
+        "query": "Which device serves our WiFi connection?",
+        "expected": "The wireless network uses a router called Koi.",
+        "rank": null,
+        "first": "The service uses a new monitoring dashboard.",
+        "ms": 8.43
+      },
+      {
+        "query": "How long do we keep old records?",
+        "expected": "The archive uses a retention period of 72 months.",
+        "rank": null,
+        "first": "Keep changes focused and document the verification steps.",
+        "ms": 11.14
+      },
+      {
+        "query": "Which login provider protects medical accounts?",
+        "expected": "The patient portal requires authentication through Junco.",
+        "rank": null,
+        "first": "The car parking lot now requires a pass.",
+        "ms": 10.3
+      },
+      {
+        "query": "Which institution pays salaries?",
+        "expected": "The payroll system uses a bank named Elm.",
+        "rank": null,
+        "first": "The kitchen uses solar lights.",
+        "ms": 10.74
+      },
+      {
+        "query": "Who books business trips?",
+        "expected": "The travel desk uses Orbit for reservations.",
+        "rank": null,
+        "first": "The desk booking system uses a calendar.",
+        "ms": 9.67
+      },
+      {
+        "query": "Where should I search for books?",
+        "expected": "The library uses a catalog called Maple.",
+        "rank": null,
+        "first": "The desk booking system uses a calendar.",
+        "ms": 9.16
+      },
+      {
+        "query": "Who supplies our toner?",
+        "expected": "The printer requires cartridges from Raven.",
+        "rank": null,
+        "first": "The network uses two subnets.",
+        "ms": 4.16
+      }
+    ]
+  },
+  {
+    "encoder": "local",
+    "promote": true,
+    "setup_ms": 101.18,
+    "promotions": 20,
+    "recall_at_1": 0.1,
+    "recall_at_3": 0.2,
+    "mrr_at_8": 0.1417,
+    "p50_ms": 12.79,
+    "p95_ms": 16.19,
+    "questions": [
+      {
+        "query": "Who makes the electric automobile's power source?",
+        "expected": "The car uses a battery from Mistral.",
+        "rank": null,
+        "first": "The pipeline diagram uses purple arrows.",
+        "ms": 15.7
+      },
+      {
+        "query": "Where are the regular SQL snapshots kept?",
+        "expected": "The database uses an hourly backup on Birch.",
+        "rank": null,
+        "first": "The finance report uses aggregate totals.",
+        "ms": 9.56
+      },
+      {
+        "query": "Who signs off on overnight work?",
+        "expected": "The night shift requires approval from Daria.",
+        "rank": 3,
+        "first": "Customer support uses a mailbox named Olive.",
+        "ms": 13.09
+      },
+      {
+        "query": "Where should client complaints be emailed?",
+        "expected": "Customer support uses a mailbox named Olive.",
+        "rank": 6,
+        "first": "The service uses a new monitoring dashboard.",
+        "ms": 16.17
+      },
+      {
+        "query": "Which credential is needed for shipping a new release?",
+        "expected": "The deploy pipeline requires a token from Juniper.",
+        "rank": 3,
+        "first": "The application uses a new logo.",
+        "ms": 14.19
+      },
+      {
+        "query": "Who provides food for the staff canteen?",
+        "expected": "The cafeteria uses a supplier named Alba.",
+        "rank": null,
+        "first": "The printer uses a static IP address.",
+        "ms": 7.6
+      },
+      {
+        "query": "What typeface is shown on our homepage?",
+        "expected": "The website uses a font named Fir.",
+        "rank": null,
+        "first": "The mailing service uses a queue named Rubybell.",
+        "ms": 12.39
+      },
+      {
+        "query": "How do I unlock the storage building?",
+        "expected": "The warehouse uses a keypad code of 4381.",
+        "rank": null,
+        "first": "The finance report uses aggregate totals.",
+        "ms": 11.84
+      },
+      {
+        "query": "Where do phone app failures get reported?",
+        "expected": "The mobile application uses a crash reporter called Flint.",
+        "rank": 1,
+        "first": "The mobile application uses a crash reporter called Flint.",
+        "ms": 11.67
+      },
+      {
+        "query": "When are bills due for accounting?",
+        "expected": "The finance department requires invoices by Friday.",
+        "rank": null,
+        "first": "The desk booking system uses a calendar.",
+        "ms": 11.71
+      },
+      {
+        "query": "Who greets guests at reception?",
+        "expected": "The office requires visitors to check in with Marta.",
+        "rank": null,
+        "first": "The service uses a new monitoring dashboard.",
+        "ms": 12.98
+      },
+      {
+        "query": "Which purifier makes our tap supply safe to drink?",
+        "expected": "The kitchen uses a filter called Moss for drinking water.",
+        "rank": 1,
+        "first": "The kitchen uses a filter called Moss for drinking water.",
+        "ms": 16.53
+      },
+      {
+        "query": "Where are outgoing emails buffered?",
+        "expected": "The mailing service uses a queue named Rubybell.",
+        "rank": null,
+        "first": "The deploy pipeline requires a token from Juniper.",
+        "ms": 9.68
+      },
+      {
+        "query": "Which device serves our WiFi connection?",
+        "expected": "The wireless network uses a router called Koi.",
+        "rank": null,
+        "first": "The deploy pipeline requires a token from Juniper.",
+        "ms": 10.32
+      },
+      {
+        "query": "How long do we keep old records?",
+        "expected": "The archive uses a retention period of 72 months.",
+        "rank": null,
+        "first": "Keep changes focused and document the verification steps.",
+        "ms": 14.9
+      },
+      {
+        "query": "Which login provider protects medical accounts?",
+        "expected": "The patient portal requires authentication through Junco.",
+        "rank": null,
+        "first": "The deploy pipeline requires a token from Juniper.",
+        "ms": 15.08
+      },
+      {
+        "query": "Which institution pays salaries?",
+        "expected": "The payroll system uses a bank named Elm.",
+        "rank": null,
+        "first": "The deploy pipeline requires a token from Juniper.",
+        "ms": 12.61
+      },
+      {
+        "query": "Who books business trips?",
+        "expected": "The travel desk uses Orbit for reservations.",
+        "rank": null,
+        "first": "The desk booking system uses a calendar.",
+        "ms": 11.13
+      },
+      {
+        "query": "Where should I search for books?",
+        "expected": "The library uses a catalog called Maple.",
+        "rank": null,
+        "first": "The desk booking system uses a calendar.",
+        "ms": 15.17
+      },
+      {
+        "query": "Who supplies our toner?",
+        "expected": "The printer requires cartridges from Raven.",
+        "rank": null,
+        "first": "The network uses two subnets.",
+        "ms": 15.6
+      }
+    ]
+  },
+  {
+    "encoder": "minilm",
+    "promote": false,
+    "setup_ms": 1301.49,
+    "promotions": 0,
+    "recall_at_1": 0.05,
+    "recall_at_3": 0.1,
+    "mrr_at_8": 0.108,
+    "p50_ms": 22.86,
+    "p95_ms": 26.36,
+    "questions": [
+      {
+        "query": "Who makes the electric automobile's power source?",
+        "expected": "The car uses a battery from Mistral.",
+        "rank": 7,
+        "first": "The kitchen uses solar lights.",
+        "ms": 25.77
+      },
+      {
+        "query": "Where are the regular SQL snapshots kept?",
+        "expected": "The database uses an hourly backup on Birch.",
+        "rank": null,
+        "first": "The archive uses compression.",
+        "ms": 22.35
+      },
+      {
+        "query": "Who signs off on overnight work?",
+        "expected": "The night shift requires approval from Daria.",
+        "rank": null,
+        "first": "The desk booking system uses a calendar.",
+        "ms": 25.43
+      },
+      {
+        "query": "Where should client complaints be emailed?",
+        "expected": "Customer support uses a mailbox named Olive.",
+        "rank": null,
+        "first": "The supplier directory uses alphabetical ordering.",
+        "ms": 20.24
+      },
+      {
+        "query": "Which credential is needed for shipping a new release?",
+        "expected": "The deploy pipeline requires a token from Juniper.",
+        "rank": 7,
+        "first": "The application uses a new logo.",
+        "ms": 26.34
+      },
+      {
+        "query": "Who provides food for the staff canteen?",
+        "expected": "The cafeteria uses a supplier named Alba.",
+        "rank": null,
+        "first": "The desk booking system uses a calendar.",
+        "ms": 23.7
+      },
+      {
+        "query": "What typeface is shown on our homepage?",
+        "expected": "The website uses a font named Fir.",
+        "rank": null,
+        "first": "The application uses a new logo.",
+        "ms": 24.54
+      },
+      {
+        "query": "How do I unlock the storage building?",
+        "expected": "The warehouse uses a keypad code of 4381.",
+        "rank": null,
+        "first": "The warehouse orders use a QR code.",
+        "ms": 24.66
+      },
+      {
+        "query": "Where do phone app failures get reported?",
+        "expected": "The mobile application uses a crash reporter called Flint.",
+        "rank": 2,
+        "first": "The finance report uses aggregate totals.",
+        "ms": 20.49
+      },
+      {
+        "query": "When are bills due for accounting?",
+        "expected": "The finance department requires invoices by Friday.",
+        "rank": null,
+        "first": "The finance report uses aggregate totals.",
+        "ms": 26.82
+      },
+      {
+        "query": "Who greets guests at reception?",
+        "expected": "The office requires visitors to check in with Marta.",
+        "rank": null,
+        "first": "The customer portal uses a blue theme.",
+        "ms": 21.44
+      },
+      {
+        "query": "Which purifier makes our tap supply safe to drink?",
+        "expected": "The kitchen uses a filter called Moss for drinking water.",
+        "rank": 1,
+        "first": "The kitchen uses a filter called Moss for drinking water.",
+        "ms": 23.37
+      },
+      {
+        "query": "Where are outgoing emails buffered?",
+        "expected": "The mailing service uses a queue named Rubybell.",
+        "rank": 8,
+        "first": "The service uses a new monitoring dashboard.",
+        "ms": 21.53
+      },
+      {
+        "query": "Which device serves our WiFi connection?",
+        "expected": "The wireless network uses a router called Koi.",
+        "rank": null,
+        "first": "The network uses two subnets.",
+        "ms": 19.04
+      },
+      {
+        "query": "How long do we keep old records?",
+        "expected": "The archive uses a retention period of 72 months.",
+        "rank": null,
+        "first": "Keep changes focused and document the verification steps.",
+        "ms": 21.23
+      },
+      {
+        "query": "Which login provider protects medical accounts?",
+        "expected": "The patient portal requires authentication through Junco.",
+        "rank": 8,
+        "first": "The service uses a new monitoring dashboard.",
+        "ms": 25.85
+      },
+      {
+        "query": "Which institution pays salaries?",
+        "expected": "The payroll system uses a bank named Elm.",
+        "rank": null,
+        "first": "The payroll integration uses UTF-8.",
+        "ms": 17.75
+      },
+      {
+        "query": "Who books business trips?",
+        "expected": "The travel desk uses Orbit for reservations.",
+        "rank": null,
+        "first": "The desk booking system uses a calendar.",
+        "ms": 24.83
+      },
+      {
+        "query": "Where should I search for books?",
+        "expected": "The library uses a catalog called Maple.",
+        "rank": 8,
+        "first": "The desk booking system uses a calendar.",
+        "ms": 18.55
+      },
+      {
+        "query": "Who supplies our toner?",
+        "expected": "The printer requires cartridges from Raven.",
+        "rank": null,
+        "first": "The warehouse orders use a QR code.",
+        "ms": 21.91
+      }
+    ]
+  },
+  {
+    "encoder": "minilm",
+    "promote": true,
+    "setup_ms": 584.06,
+    "promotions": 20,
+    "recall_at_1": 0.8,
+    "recall_at_3": 0.85,
+    "mrr_at_8": 0.8438,
+    "p50_ms": 20.25,
+    "p95_ms": 25.23,
+    "questions": [
+      {
+        "query": "Who makes the electric automobile's power source?",
+        "expected": "The car uses a battery from Mistral.",
+        "rank": 1,
+        "first": "The car uses a battery from Mistral.",
+        "ms": 22.09
+      },
+      {
+        "query": "Where are the regular SQL snapshots kept?",
+        "expected": "The database uses an hourly backup on Birch.",
+        "rank": 1,
+        "first": "The database uses an hourly backup on Birch.",
+        "ms": 20.32
+      },
+      {
+        "query": "Who signs off on overnight work?",
+        "expected": "The night shift requires approval from Daria.",
+        "rank": 1,
+        "first": "The night shift requires approval from Daria.",
+        "ms": 19.65
+      },
+      {
+        "query": "Where should client complaints be emailed?",
+        "expected": "Customer support uses a mailbox named Olive.",
+        "rank": 1,
+        "first": "Customer support uses a mailbox named Olive.",
+        "ms": 16.07
+      },
+      {
+        "query": "Which credential is needed for shipping a new release?",
+        "expected": "The deploy pipeline requires a token from Juniper.",
+        "rank": 4,
+        "first": "The application uses a new logo.",
+        "ms": 22.07
+      },
+      {
+        "query": "Who provides food for the staff canteen?",
+        "expected": "The cafeteria uses a supplier named Alba.",
+        "rank": 1,
+        "first": "The cafeteria uses a supplier named Alba.",
+        "ms": 20.17
+      },
+      {
+        "query": "What typeface is shown on our homepage?",
+        "expected": "The website uses a font named Fir.",
+        "rank": 1,
+        "first": "The website uses a font named Fir.",
+        "ms": 28.28
+      },
+      {
+        "query": "How do I unlock the storage building?",
+        "expected": "The warehouse uses a keypad code of 4381.",
+        "rank": 1,
+        "first": "The warehouse uses a keypad code of 4381.",
+        "ms": 18.29
+      },
+      {
+        "query": "Where do phone app failures get reported?",
+        "expected": "The mobile application uses a crash reporter called Flint.",
+        "rank": 1,
+        "first": "The mobile application uses a crash reporter called Flint.",
+        "ms": 18.49
+      },
+      {
+        "query": "When are bills due for accounting?",
+        "expected": "The finance department requires invoices by Friday.",
+        "rank": 1,
+        "first": "The finance department requires invoices by Friday.",
+        "ms": 15.56
+      },
+      {
+        "query": "Who greets guests at reception?",
+        "expected": "The office requires visitors to check in with Marta.",
+        "rank": 8,
+        "first": "The customer portal uses a blue theme.",
+        "ms": 17.68
+      },
+      {
+        "query": "Which purifier makes our tap supply safe to drink?",
+        "expected": "The kitchen uses a filter called Moss for drinking water.",
+        "rank": 1,
+        "first": "The kitchen uses a filter called Moss for drinking water.",
+        "ms": 24.28
+      },
+      {
+        "query": "Where are outgoing emails buffered?",
+        "expected": "The mailing service uses a queue named Rubybell.",
+        "rank": 1,
+        "first": "The mailing service uses a queue named Rubybell.",
+        "ms": 15.68
+      },
+      {
+        "query": "Which device serves our WiFi connection?",
+        "expected": "The wireless network uses a router called Koi.",
+        "rank": 1,
+        "first": "The wireless network uses a router called Koi.",
+        "ms": 16.09
+      },
+      {
+        "query": "How long do we keep old records?",
+        "expected": "The archive uses a retention period of 72 months.",
+        "rank": 1,
+        "first": "The archive uses a retention period of 72 months.",
+        "ms": 17.64
+      },
+      {
+        "query": "Which login provider protects medical accounts?",
+        "expected": "The patient portal requires authentication through Junco.",
+        "rank": 1,
+        "first": "The patient portal requires authentication through Junco.",
+        "ms": 24.74
+      },
+      {
+        "query": "Which institution pays salaries?",
+        "expected": "The payroll system uses a bank named Elm.",
+        "rank": 1,
+        "first": "The payroll system uses a bank named Elm.",
+        "ms": 24.14
+      },
+      {
+        "query": "Who books business trips?",
+        "expected": "The travel desk uses Orbit for reservations.",
+        "rank": null,
+        "first": "The desk booking system uses a calendar.",
+        "ms": 23.26
+      },
+      {
+        "query": "Where should I search for books?",
+        "expected": "The library uses a catalog called Maple.",
+        "rank": 2,
+        "first": "The desk booking system uses a calendar.",
+        "ms": 25.07
+      },
+      {
+        "query": "Who supplies our toner?",
+        "expected": "The printer requires cartridges from Raven.",
+        "rank": 1,
+        "first": "The printer requires cartridges from Raven.",
+        "ms": 21.12
+      }
+    ]
+  }
+]

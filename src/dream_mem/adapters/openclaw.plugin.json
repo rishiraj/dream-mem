@@ -1,0 +1,16 @@
+{
+  "id": "dream-mem",
+  "name": "Dream Memory",
+  "kind": "memory",
+  "description": "Local scope-pinned retrieval, turn capture and pre-compaction checkpoints.",
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {}
+  },
+  "contracts": {
+    "conversationAccess": [
+      "read"
+    ]
+  }
+}
